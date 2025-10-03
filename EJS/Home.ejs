@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <h1>
+        <%=display%>
+    </h1>
+    <form id="loginForm">
+  <input type="text" id="usernameInput" placeholder="Enter your name" required />
+  <button type="submit">Login</button>
+</form>
+
+<script>
+  const form = document.getElementById("loginForm");
+  const input = document.getElementById("usernameInput");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const username = input.value.trim();
+    if (username) {
+      localStorage.setItem("chatUser", username);
+      window.location.href = "/";
+    }
+  });
+</script>
+
+</body>
+
+</html>

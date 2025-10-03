@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <h2 id="welcome"></h2>
+
+  <form id="chatForm">
+    <input type="text" id="messageInput" placeholder="Type your message" required />
+    <button type="submit">Send</button>
+  </form>
+
+  <ul id="messageList" style="list-style: none;"></ul>
+
+  <script>
+    const username = localStorage.getItem("chatUser") || "Guest";
+    document.getElementById("welcome").textContent = `Welcome, ${username}`;
+
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("messageInput");
+    const list = document.getElementById("messageList");
+
+    const messages = JSON.parse(localStorage.getItem("chatMessages")) || [];
+
+ form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (message) {
+        const newMsg = { name: username, message };
+        messages.push(newMsg);
+        localStorage.setItem("chatMessages", JSON.stringify(messages));
+
+        const li = document.createElement("li");
+        li.textContent = `${newMsg.name} : ${newMsg.message}`;
+        list.appendChild(li);
+
+        input.value = "";
+      }
+    });
+
+
+    messages.forEach(msg => {
+      const li = document.createElement("li");
+      li.textContent = `${msg.name} : ${msg.message}`;
+      list.appendChild(li);
+    });
+
+   
+  </script>
+
+
+</body>
+
+</html>
