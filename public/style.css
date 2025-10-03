@@ -1,0 +1,27 @@
+body{
+    text-align: center;
+    padding: 3px 0px;
+    text-decoration: none;
+    justify-content: space-around;
+    background-color: blueviolet;
+    height: 700px;
+    font-size: xx-large;
+}
+
+input{
+    height: 25px;
+    width: 500px;
+    border: 2px solid black;
+    border-radius: 20px;
+}
+
+button{
+    height: 25px;
+    width: 150px;
+    border-radius: 7px;
+    border: 1px solid black;
+    cursor: pointer;
+}
+ul{
+    text-decoration: none;
+}
